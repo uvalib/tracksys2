@@ -41,7 +41,6 @@ export const useOrdersStore = defineStore('orders', {
       },
       items: [],
       units: [],
-      showInvoice: false,
       editInvoice: false,
       lookupHits: [],
       totalLookupHits: 0,

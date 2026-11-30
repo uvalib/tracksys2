@@ -1,8 +1,8 @@
 <template>
-   <UModal v-model:open="isOpen" :modal="true" :dismissible="false" :close="false" title="Invoice">
+   <UModal v-model:open="isOpen" :modal="true" :dismissible="false" :close="true" title="Invoice">
       <UButton label="View Invoice" color="secondary" @click="viewInvoiceClicked()"/>
       <template #body>
-         <div v-if="editInvoice == false" class="column">
+         <div v-if="editInvoice == false" class="column gap-4">
             <UCard title="Date Information">
                <dl>
                   <DataDisplay label="Date Invoice" :value="$formatDate(detail.invoice.invoiceDate)"/>
@@ -46,8 +46,8 @@
          </UForm>
       </template>
       <template #footer v-if="editInvoice == false">
-         <UButton label="Edit" color="secondary" @click="editInvoiceClicked"/>
          <UButton label="Close" color="secondary" @click="invoiceClosed"/>
+         <UButton label="Edit"  @click="editInvoiceClicked"/>
       </template>
    </UModal>
 </template>
@@ -88,7 +88,7 @@ const submitChanges = (async () => {
       update.dateFeeDeclined = state.value.dateFeeDeclined.toString()  
    }
    await ordersStore.updateInvoice( update )
-   ordersStore.showInvoice = false
+   isOpen.value = false
 })
 
 const formatFee = ( (fee) => {

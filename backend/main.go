@@ -11,7 +11,7 @@ import (
 )
 
 // Version of the service
-const Version = "2.4.1"
+const Version = "2.4.2"
 
 func main() {
 	// Load cfg
