@@ -9,7 +9,7 @@ require (
 	github.com/gin-gonic/contrib v0.0.0-20260101091603-d12f07a9136b
 	github.com/gin-gonic/gin v1.12.0
 	github.com/go-sql-driver/mysql v1.11.0
-	github.com/golang-jwt/jwt/v5 v5.3.1
+	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/manticoresoftware/manticoresearch-go v1.13.0
 	golang.org/x/image v0.48.0
 	gorm.io/driver/mysql v1.6.0

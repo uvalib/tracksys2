@@ -202,7 +202,7 @@ const downloadCSV = (() => {
             val = r.intendedUse.name
          }
 
-         if (val != "" ) {
+         if (val != null && val != "" ) {
             val = val.replaceAll("\"", "'")
             csv += `"${val}",`    
          }

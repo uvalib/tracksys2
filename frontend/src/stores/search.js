@@ -308,6 +308,7 @@ export const useSearchStore = defineStore('search', {
          target.forEach( r => {
             sequence.forEach( fieldName => {
                let val = `${r[fieldName]}`
+               if ( val == null ) val = ""
                val = val.replaceAll("\"", "'")
                csv += `"${val}",`
             })
