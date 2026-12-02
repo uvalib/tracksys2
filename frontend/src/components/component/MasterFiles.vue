@@ -102,7 +102,7 @@ const filters = ref([])
 const pendingFilter = ref()
 
 const filesSelected = computed(() => {
-   return table.value?.tableApi?.getIsSomePageRowsSelected()
+   return table.value?.tableApi?.getIsSomePageRowsSelected() || table.value?.tableApi?.getIsAllPageRowsSelected()
 })
 const selectedFileNames = computed(() => {
    let out = table.value?.tableApi?.getSelectedRowModel().rows.map( r => r.original.filename )
