@@ -210,14 +210,20 @@ const downloadCSV = (() => {
       csv += "\n"
    })
 
-   // create a link for the data and download it
-   var encodedUri = encodeURI(csv)
-   var link = document.createElement("a")
-   link.setAttribute("href", encodedUri)
-   link.setAttribute("download", "units.csv")
+   // add BOM to ensure excel can handle the utf-8 encoding and create a blob to download
+   const csvWithBOM = '\uFEFF' + csv
+   const blob = new Blob([csvWithBOM], { type: 'text/csv;charset=utf-8;' })
+   
+   // do the download
+   const url = URL.createObjectURL(blob)
+   const link = document.createElement('a')
+   link.href = url
+   link.download = "units.csv"
    document.body.appendChild(link)
    link.click()
    document.body.removeChild(link)
+   URL.revokeObjectURL(url)
+
 })
 
 </script>
